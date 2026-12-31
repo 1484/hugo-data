@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers (static assets) 用の設定。
+  // PagesからWorkersへ移行するための準備で、カスタムドメインはまだ付けていない。
+  // pages_build_output_dir を書いていないため、既存のPagesデプロイには影響しない。
+  "name": "hugo-data",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    // Hugoのビルド出力先
+    "directory": "./public",
+    // layouts/404.html があるので、存在しないパスでは404ページを返す
+    "not_found_handling": "404-page"
+  }
+}
