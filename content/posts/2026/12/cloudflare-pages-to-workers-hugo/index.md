@@ -105,6 +105,8 @@ curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/
 
 あとはWorkers Buildsのビルドコマンドを `hugo -F` から `bash build.sh` に変更して再実行すると、ビルドが通りました。`workers.dev` のURLで表示も確認できました。
 
+なお、プレビュービルド（本番ブランチ以外のブランチのビルド）のビルドコマンドは本番用とは別に設定を持っています。本番用だけ変更すると、プルリクエストのプレビュービルドが古いコマンドのまま失敗します。プレビュー側のビルドコマンドも `bash build.sh` に変更しておきましょう。
+
 ## 手順3: カスタムドメインを付け替える
 
 `workers.dev` で表示確認できたら、カスタムドメインをPagesからWorkerへ付け替えます。
