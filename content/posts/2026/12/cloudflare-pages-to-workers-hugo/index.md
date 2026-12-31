@@ -39,13 +39,15 @@ Cloudflareは「Pagesは引き続きサポートするが、今後の投資・�
     "directory": "./public",
     // layouts/404.html があるので、存在しないパスでは404ページを返す
     "not_found_handling": "404-page"
-  }
+  },
+  "previews": {}
 }
 ```
 
 ポイントは2つです。
 
 - Pagesは `404.html` の有無から挙動を自動判定してくれましたが、Workersでは `not_found_handling` で明示する必要があります。404ページがあるサイトは `"404-page"` です
+- `"previews": {}` はプレビュービルド（`wrangler preview`）に必要なブロックです。これがないと、ビルドは成功してもプレビューのデプロイが `Your Wrangler configuration is missing a previews block` で失敗します。中身は空で大丈夫です
 - `pages_build_output_dir` を書いていないため、既存のPagesデプロイはこのファイルを本番設定として使わず、ダッシュボード側の既存設定のまま動きます。つまり、このファイルを先にマージしても現在のサイト配信には影響しません。並行構築が安全にできるわけです
 
 ## 手順2: Workers Buildsにリポジトリを接続する
