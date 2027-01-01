@@ -9,9 +9,14 @@
 
     position 0, name: path
         Can pass in the following values:
-            title: will use /img/LinkTitle as the path
-            date: will use /img/Year/Month as the path
+            "." or "./": the image is in the same directory as the
+                article (page bundle). It is resolved against the
+                article's own URL, so it also works in summaries
+                shown on the home page and list pages.
+            relative path (e.g. "images"): resolved against the
+                article's own URL as well.
             /path/to/img: can pass in explicit path to the image
+            http(s)://...: external URL, used as-is
 
     position 1, name: file
         Name of the file including the file extension
@@ -22,36 +27,41 @@
     position 3, name: gallery
         Name of the gallery the image should be included in
 -->
-{{ $numOfParams := len .Params}}
+{{ $numOfParams := len .Params }}
 {{ if and (ge $numOfParams 2) (le $numOfParams 4) }}
+  {{ $path := "" }}
+  {{ $file := "" }}
+  {{ $caption := "" }}
+  {{ $gallery := "" }}
   {{ if .IsNamedParams }}
-    {{ $.Scratch.Set "path" (.Get "path") }}
-    {{ $.Scratch.Set "file" (.Get "file") }}
-    {{ $.Scratch.Set "caption"  (.Get "caption") }}
-    {{ $.Scratch.Set "gallery" (.Get "gallery") }}
+    {{ $path = .Get "path" }}
+    {{ $file = .Get "file" }}
+    {{ $caption = .Get "caption" | default "" }}
+    {{ $gallery = .Get "gallery" | default "" }}
   {{ else }}
-    {{ $.Scratch.Set "path" (.Get 0) }}
-    {{ $.Scratch.Set "file" (.Get 1) }}
-    {{ if ge $numOfParams 3 }}
-      {{ $.Scratch.Set "caption" (.Get 2) }}
-    {{ else }}
-      {{ $.Scratch.Set "caption" "" }}
-    {{ end }}
-    {{ if ge $numOfParams 4 }}
-      {{ $.Scratch.Set "gallery" (.Get 3) }}
-    {{ else }}
-      {{ $.Scratch.Set "gallery" ""}}
-    {{ end }}
-
-    {{ $.Scratch.Set "structType" "shortcode" }}
-
-    {{ $path := $.Scratch.Get "path" }}
-    {{ $file := $.Scratch.Get "file" }}
-    {{ $caption  := $.Scratch.Get "caption" }}
-    {{ $gallery := $.Scratch.Get "gallery" }}
-
-    <div class="fancybox" align="center">
-      <a data-fancybox="{{ $gallery }}" href="{{ $path }}/{{ $file }}" data-caption="{{ $caption }}"><img src="{{ $path }}/{{ $file }}" width="70%"></a>
-    </div>
+    {{ $path = .Get 0 }}
+    {{ $file = .Get 1 }}
+    {{ if ge $numOfParams 3 }}{{ $caption = .Get 2 }}{{ end }}
+    {{ if ge $numOfParams 4 }}{{ $gallery = .Get 3 }}{{ end }}
   {{ end }}
+
+  {{/* Resolve the image URL.
+       A relative path must not be emitted as-is: in a summary on the
+       home page or a list page it would resolve against that page's
+       URL instead of the article's. Anchor it to the article URL. */}}
+  {{ $src := "" }}
+  {{ if or (hasPrefix $file "/") (hasPrefix $file "http://") (hasPrefix $file "https://") }}
+    {{ $src = $file }}
+  {{ else if or (eq $path ".") (eq $path "./") (eq $path "") }}
+    {{ $src = printf "%s%s" .Page.RelPermalink $file }}
+  {{ else if or (hasPrefix $path "/") (hasPrefix $path "http://") (hasPrefix $path "https://") }}
+    {{ $src = printf "%s/%s" (strings.TrimSuffix "/" $path) $file }}
+  {{ else }}
+    {{ $clean := strings.TrimSuffix "/" (strings.TrimPrefix "./" $path) }}
+    {{ $src = printf "%s%s/%s" .Page.RelPermalink $clean $file }}
+  {{ end }}
+
+  <div class="fancybox" align="center">
+    <a data-fancybox="{{ $gallery }}" href="{{ $src }}" data-caption="{{ $caption }}"><img src="{{ $src }}" width="70%"></a>
+  </div>
 {{ end }}

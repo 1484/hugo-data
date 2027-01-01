@@ -1,0 +1,8 @@
+{{- /* Theme's lazy-loading image hook, with relative destinations
+       resolved against the article URL so images also work in
+       summaries on the home page and list pages. */ -}}
+{{- $src := .Destination -}}
+{{- if and (not (hasPrefix $src "/")) (not (hasPrefix $src "http://")) (not (hasPrefix $src "https://")) (not (hasPrefix $src "data:")) (not (hasPrefix $src "#")) -}}
+  {{- $src = printf "%s%s" .Page.RelPermalink (strings.TrimPrefix "./" $src) -}}
+{{- end -}}
+<img src="/imgs/img-lazy-loading.gif" data-src="{{ $src | safeURL }}" alt="{{ .Text }}" {{ with .Title }} title="{{ . }}"{{ end }} />
