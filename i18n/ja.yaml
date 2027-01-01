@@ -18,121 +18,98 @@ CateTitle:
 AllSome:
   other: "全ての {{ .Some }}"
 
-NavToggleLabel:
-  other: ナビゲーションバーを切り替える
 
-MSearchLabel:
-  other: 検索
+Symbol:
+  colon: "："
+  comma: "、"
+  period: "。"
 
-SymbolColon:
-  other: "："
-SymbolComma:
-  other: "、"
-SymbolPeriod:
-  other: "。"
+Sidebar:
+  label:
+    posts: "記事"
+    categories: "カテゴリ"
+    tags: "タグ"
+    rss: "RSS 購読"
+    ccommons: "クリエイティブ・コモンズ"
+    toc: "目次"
+    overview: "概要"
+    navToggle: "ナビゲーションバーを切り替える"
+    search: "検索"
 
-SbPostsLable:
-  other: "記事"
-SbCatesTitle:
-  other: "カテゴリ"
-SbTagsTitle:
-  other: "タグ"
-TableOfContents:
-  other: "目次"
-SiteOverview:
-  other: "概要"
-RSSLable:
-  other: "RSS 購読"
-CCLinkTitle:
-  other: "クリエイティブ・コモンズ"
+Terms:
+  archives: "合計 {{ .Count }} 記事"
+  categories: "合計 {{ .Count }} カテゴリ"
+  tags: "合計 {{ .Count }} タグ"
 
-TagsCounterTitle:
-  zero: タグなし
-  other: "合計 {{ .Count }} タグ"
-CatesCounterTitle:
-  zero: カテゴリなし
-  other: "合計 {{ .Count }} カテゴリ"
-ArchiveCounterTitle:
-  zero: 記事なし
-  other: "合計 {{ .Count }} 記事"
+PostArchive:
+  cheers:
+    um: うーん..
+    ok: OK
+    nice: いいね
+    good: グッド
+    great: すごい
+    excellent: 最高
+  keepOn: 投稿を続けよう！╰(*°▽°*)╯
 
-PostArchiveCheersUm:
-  other: うーん..
-PostArchiveCheersOk:
-  other: OK
-PostArchiveCheersNice:
-  other: いいね
-PostArchiveCheersGood:
-  other: グッド
-PostArchiveCheersGreat:
-  other: すごい
-PostArchiveCheersExcellent:
-  other: 最高
-PostArchiveKeepOn:
-  other: 投稿を続けよう！╰(*°▽°*)╯
+PostMeta:
+  sticky: ピン留め
+  publish:
+    date: "公開日"
+    time: "作成日時"
+  lastmod:
+    date: "更新日"
+    time: "更新日時"
+  category: "カテゴリ"
+  words:
+    title: "文字数"
+    count: "{{- .WordCount -}}"
+  reading:
+    title: "読了"
+    time: "{{- .ReadingTime -}}分"
+  views: "閲覧数"
+  comments: "コメント"
+  tags: "タグ"
+  more: "続きを読む"
+  edit: "この記事を編集する"
+  expired:
+    title: "注意"
+    info: "🕰️ この記事は公開から # 以上経過しています。情報が古くなっている可能性があります。"
+    warn: "🚀 注意！この記事は # 前のものです。最新の情報と異なる場合があります。"
+  summary:
+    title: 要約
 
-PostStickyTitle:
-  other: ピン留め
-PostPublishDate:
-  other: "公開日"
-PostPublishTime:
-  other: "作成日時"
-PostLastModDate:
-  other: "更新日"
-PostLastModTime:
-  other: "更新日時"
-PostCategory:
-  other: "カテゴリ"
-PostWords:
-  other: "文字数"
-PostWordCount:
-  other: "{{- .WordCount -}}"
-PostReading:
-  other: "読了"
-PostReadTime:
-  other: "{{- .ReadingTime -}}分"
-PostViews:
-  other: "閲覧数"
-PostComments:
-  other: "コメント"
-PostTag:
-  other: "タグ"
-PostReadMore:
-  other: "続きを読む"
-PostEditTitle:
-  other: この記事を編集する
+PostAlert:
+  info: "情報"
+  note: "メモ"
+  help: "ヘルプ"
+  error: "エラー"
+  warning: "警告"
+  success: "成功"
+  important: "重要"
 
-PostCRTitle:
-  other: 記事タイトル
-PostCRAuthor:
-  other: 記事著者
-PostCRLink:
-  other: 記事リンク
-PostCROriginAuthor:
-  other: 原著者
-PostCROriginLink:
-  other: 原文リンク
-PostCRLicenseTitle:
-  other: 著作権表記
-PostCRLicenseContent:
-  other: "このブログの全記事は特に記載がない限り、<i class=\"fab fa-fw fa-creative-commons\"></i>%s ライセンスの下に提供されています。"
+PostCopyRight:
+  title: "記事タイトル"
+  author: "記事著者"
+  link: "記事リンク"
+  origin:
+    author: "原著者"
+    link: "原文リンク"
+  license:
+    title: "著作権表記"
+    content: "このブログの全記事は特に記載がない限り、<i class=\"fab fa-fw fa-creative-commons\"></i>%s ライセンスの下に提供されています。"
 
 PostFollowMe:
   other: 他のチャンネルもよろしくお願いします
 
-RewardDonate:
-  other: 寄付する
-RewardWechatpay:
-  other: WeChat Pay
-RewardAlipay:
-  other: Alipay
-RewardPaypal:
-  other: PayPal
-RewardBitcoin:
-  other: Bitcoin
+PostComments:
+  title: コメント
 
-PostCommentTitle:
-  other: コメント
+Reward:
+  title: 寄付する
+  wechatpay: WeChat Pay
+  alipay: Alipay
+  paypal: PayPal
+  bitcoin: Bitcoin
 
 SiteInfoItems:
   title: "サイト情報"
@@ -147,17 +124,14 @@ SiteInfoItems:
   totalViews: "総ビュー数"
   lastUpdate: "最終更新："
 
-FooterPowerby:
-  other: "%s で動作中"
+Footer:
+  powerby: "%s で動作中"
 
-SearchPh:
-  other: 検索中...
-SearchEmpty:
-  other: "「${query}」の検索結果はありませんでした"
-SearchHits:
+Search:
+  placeholder: 検索中...
+  empty: "「${query}」の検索結果はありませんでした"
   hits: "${hits} 件見つかりました"
-SearchHitsTime:
-  other: "${hits} 件（${time} ms）"
+  time: "${hits} 件（${time} ms）"
 
 DateSuffix:
   years: "年"

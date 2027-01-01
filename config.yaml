@@ -154,6 +154,7 @@ params:
   timeFormat: "2006-01-02T15:04:05-07:00"
   email: "takeru@1974.jp"
   name: "Keruru"
+  amazonJpAffiliate: "kerurudigit-22"
 
   # 页面模式
   # Schemes
@@ -518,6 +519,24 @@ params:
   postEdit:
     enable: true
     url: https://github.com/1484/hugo-data/tree/master/content/
+
+  # hugo-theme-next v4.9.0+ (develop) main.scss が参照する設定
+  share:
+    enable: false
+
+  postAlerts:
+    info:
+      icon: "circle-info"
+      color: "#4A90E2"
+    note:
+      icon: "bell"
+      color: "#17A2B8"
+    help:
+      icon: "circle-question"
+      color: "#967ADC"
+    error:
+      icon: "circle-xmark"
+      color: "#DC3545"
 
 
   # 设置文本的对齐方式

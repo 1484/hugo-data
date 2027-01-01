@@ -59,4 +59,4 @@ ubuntu-virtinstのscriptを見るとわかりますが、このスクリプト�
 社名は明かせませんが、とあるOpenStackの研修をされている企業さんではAWS上に構築して研修生に学習環境として研修生に提供している所もありました。
 毎週毎月使うものではなく月に数回、数日間程度の研修環境ですからこれこそクラウドを活用すべきって所でしょうね。
 
-<iframe style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&bc1=000000&IS2=1&bg1=FFFFFF&fc1=000000&lc1=0000FF&t=kerurudigit-22&o=9&p=8&l=as4&m=amazon&f=ifr&ref=as_ss_li_til&asins=4798139785&linkId=ae167602eaf198f60ff6c93b42abd060"></iframe>
+{{< amazon asin="4798139785" title="OpenStackクラウドインテグレーション オープンソースクラウドによるサービス構築" >}}

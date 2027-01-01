@@ -37,4 +37,4 @@ toc: true
 オススメする上でやっぱりそこが一番きになる所。これは購入する前に1度確認してもらうのが一番かなぁ、と思う所です。確認方法としては5V1A程度で手持ちの機器が充電できるか？と言う所になりますので、ちょっと昔に買った充電器やKindleについて来た充電器など5V1A位の充電器を使って持っているスマホが充電できるか、にかかってくるかと思います。
 
 
-<iframe style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&bc1=000000&IS2=1&bg1=FFFFFF&fc1=000000&lc1=0000FF&t=kerurudigit-22&language=ja_JP&o=9&p=8&l=as4&m=amazon&f=ifr&ref=as_ss_li_til&asins=B07HF2BMCK&linkId=6db7461833f670d76afe8acbd85148b6"></iframe>
+{{< amazon asin="B07HF2BMCK" title="PHILIPS モバイルバッテリー" >}}

@@ -6,6 +6,7 @@
   margin: 2rem 0;
   max-width: 480px;
   position: relative;
+  border-radius: 15px;
 }
 .amazon-widget a {
   position: absolute;
@@ -13,24 +14,12 @@
   left:0;
   height: 100%;
   width: 100%;
-}
-.amazon-widget-img {
-  border: 1px solid #E1E8ED;
-  border-radius: 15px 15px 0 0;
-  text-align: center;
-}
-.amazon-widget-img img {
-  border: none;
-  margin: 0 auto;
-  max-height: 200px;
-  padding: 16px;
+  border-radius: 15px;
 }
 .amazon-widget-info {
-  border-right: 1px solid #E1E8ED;
-  border-bottom: 1px solid #E1E8ED;
-  border-left: 1px solid #E1E8ED;
-  padding:5px 10px 10px 10px;
-  border-radius:0 0 15px 15px;
+  border: 1px solid #E1E8ED;
+  padding: 12px 16px;
+  border-radius: 15px;
 }
 .amazon-widget:hover .amazon-widget-info {
   background-color: #E1E8ED;

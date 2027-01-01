@@ -1,14 +1,11 @@
-version: '3'
-services: 
+services:
     hugo:
-        image: klakegg/hugo:0.101.0-ext-ubuntu
-        #        platform: linux/x86_64
+        image: ghcr.io/gohugoio/hugo:v0.174.0
+        user: "0:0"
         volumes:
-          - ".:/src:Z"
-        entrypoint: bash
+          - ".:/project:Z"
         ports:
             - "1313:1313"
         tty: true
-        working_dir: /src
-        command: hugo server -w -D --disableFastRender --buildFuture
+        command: server --bind 0.0.0.0 -w -D --disableFastRender --buildFuture
 
