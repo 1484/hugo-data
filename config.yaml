@@ -123,7 +123,7 @@ menus:
       weight: 5
     - identifier: travel
       name: travel
-      pageref: /travel.html
+      pageref: /travel-top
       pre: plane
       weight: 3
     - identifier: archives
