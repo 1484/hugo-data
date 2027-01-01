@@ -211,6 +211,8 @@ params:
     # 文章底部显示
     # Show in post footer
     post: true
+    # 「Not by AI」バナーは表示しない（byAi: trueで非表示になる）
+    byAi: true
 
   # OG SEO 配置
   # Open graph settings
